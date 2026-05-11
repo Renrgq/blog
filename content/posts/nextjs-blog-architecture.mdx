@@ -1,0 +1,33 @@
+---
+title: "用 Next.js 15 搭建长期维护的个人博客"
+description: "从 App Router、MDX、SEO 到部署策略，整理一个可持续迭代的个人博客架构。"
+date: "2026-05-11"
+tags: ["Next.js", "MDX", "SEO"]
+published: true
+---
+
+## 为什么选择 App Router
+
+个人博客看起来简单，但长期维护时会不断增加搜索、目录、RSS、站点地图、主题切换和内容迁移等能力。App Router 的服务端组件和静态生成适合这种以内容为主的网站。
+
+## 内容组织
+
+文章放在 `content/posts` 目录，每篇文章通过 frontmatter 描述标题、摘要、日期和标签。
+
+```mdx
+---
+title: "文章标题"
+description: "文章摘要"
+date: "2026-05-11"
+tags: ["Next.js", "MDX"]
+published: true
+---
+```
+
+## 页面职责
+
+首页负责展示个人品牌和精选内容，博客列表页负责检索和分类，详情页负责阅读体验。这样的拆分可以让每个页面都保持清晰。
+
+## 后续扩展
+
+如果内容量变大，可以把本地 MDX 迁移到 CMS 或数据库，但前端路由、SEO 和阅读体验不需要大改。
